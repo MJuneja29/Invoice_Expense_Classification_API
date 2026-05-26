@@ -8,7 +8,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title=settings.PROJECT_NAME,
         version=settings.VERSION,
-        description="A machine learning API to classify invoice/expense text into categories.",
+        description="ML-powered FastAPI service for classifying invoice and expense descriptions into business expense categories using NLP techniques.",
         docs_url="/docs",
         redoc_url="/redoc"
     )

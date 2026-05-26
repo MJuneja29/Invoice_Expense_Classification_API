@@ -9,26 +9,28 @@ from app.model.predictor import predictor
 
 router = APIRouter()
 
-@router.post("/predict", response_model=PredictionResponse, summary="Predict category for a single invoice", tags=["Prediction"])
+@router.post(
+    "/predict", 
+    response_model=PredictionResponse, 
+    summary="Predict invoice category", 
+    description="Predicts the expense category for a single invoice description.",
+    tags=["Prediction"]
+)
 async def predict(request: PredictionRequest):
-    """
-    Predict the expense category for a given invoice text.
-    
-    - **text**: The raw text of the invoice or expense description.
-    """
     try:
         category, confidence = predictor.predict(request.text)
         return PredictionResponse(category=category, confidence=confidence)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-@router.post("/predict/batch", response_model=BatchPredictionResponse, summary="Predict categories for multiple invoices", tags=["Prediction"])
+@router.post(
+    "/predict/batch", 
+    response_model=BatchPredictionResponse, 
+    summary="Predict categories for multiple invoices", 
+    description="Predicts expense categories for a batch of invoices.",
+    tags=["Prediction"]
+)
 async def predict_batch(request: BatchPredictionRequest):
-    """
-    Predict expense categories for a batch of invoices.
-    
-    - **texts**: A list of invoice texts.
-    """
     try:
         results = predictor.predict_batch(request.texts)
         return BatchPredictionResponse(predictions=results)
