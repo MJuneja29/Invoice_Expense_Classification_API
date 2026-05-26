@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.routes import router
 from app.config.settings import settings
@@ -23,6 +24,11 @@ def create_app() -> FastAPI:
 
     # Include routers
     app.include_router(router)
+
+    # Root redirect to docs
+    @app.get("/", include_in_schema=False)
+    def root():
+        return RedirectResponse(url="/docs")
 
     return app
 
