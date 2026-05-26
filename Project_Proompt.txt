@@ -1,0 +1,523 @@
+Create a production-quality machine learning API project called **Invoice Expense Classification API** using Python and FastAPI.
+
+This project is an interview assessment submission for a company and must look professional, clean, scalable, maintainable, and industry-ready.
+
+The project should demonstrate:
+
+* NLP fundamentals
+* ML pipeline understanding
+* API development skills
+* clean backend architecture
+* deployment readiness
+* testing and documentation practices
+
+Avoid beginner-style implementation. Build this like a real backend ML microservice.
+
+==================================================
+PROJECT OBJECTIVE
+=================
+
+Build a REST API that accepts invoice or expense text and predicts the correct expense category using a machine learning model.
+
+Example input:
+
+```json id="b6jjs6"
+{
+  "text": "Blue Dart courier charges for warehouse delivery"
+}
+```
+
+Example output:
+
+```json id="6x5q7v"
+{
+  "category": "Logistics",
+  "confidence": 0.94
+}
+```
+
+==================================================
+SUPPORTED CATEGORIES
+====================
+
+The model must support at least these categories:
+
+* Logistics
+* Office Supplies
+* Cloud/Software
+* Utilities
+* Travel
+* Inventory
+
+==================================================
+TECH STACK
+==========
+
+Use:
+
+* Python 3.11+
+* FastAPI
+* scikit-learn
+* pandas
+* numpy
+* joblib
+* uvicorn
+* pytest
+
+==================================================
+ML APPROACH
+===========
+
+Use:
+
+* TF-IDF Vectorization
+* Logistic Regression classifier
+
+Do NOT use:
+
+* transformer models
+* LLM APIs
+* external AI APIs
+* unnecessary deep learning
+
+This assignment should showcase strong ML fundamentals and clean engineering.
+
+==================================================
+PROJECT STRUCTURE
+=================
+
+Generate the following professional structure:
+
+```txt id="9l34rt"
+invoice-expense-classification-api/
+│
+├── app/
+│   ├── main.py
+│   │
+│   ├── api/
+│   │   └── routes.py
+│   │
+│   ├── model/
+│   │   ├── train.py
+│   │   ├── predictor.py
+│   │   ├── model.pkl
+│   │   └── vectorizer.pkl
+│   │
+│   ├── schemas/
+│   │   └── prediction.py
+│   │
+│   ├── utils/
+│   │   └── preprocess.py
+│   │
+│   └── config/
+│       └── settings.py
+│
+├── data/
+│   ├── invoices.csv
+│   └── sample_predictions.json
+│
+├── tests/
+│   └── test_api.py
+│
+├── requirements.txt
+├── Dockerfile
+├── README.md
+├── .gitignore
+└── run.py
+```
+
+==================================================
+DATASET REQUIREMENTS
+====================
+
+Create a realistic dataset in:
+
+```txt id="phs7o5"
+data/invoices.csv
+```
+
+Dataset format:
+
+```csv id="5o5j70"
+text,category
+```
+
+Generate:
+
+* 25–40 realistic examples per category
+* 150–250 total rows
+* balanced categories
+
+==================================================
+IMPORTANT DATA QUALITY REQUIREMENTS
+===================================
+
+Generate realistic and diverse invoice descriptions.
+
+The dataset should:
+
+* resemble real business invoices and expenses
+* contain natural business language
+* include vendor names
+* include billing/payment terminology
+* include varied sentence structures
+* avoid repetitive wording
+* avoid fake-looking synthetic text
+
+Examples of realistic entries:
+
+* "Blue Dart express delivery charges for warehouse shipment"
+* "AWS EC2 monthly infrastructure billing"
+* "Google Workspace annual subscription renewal"
+* "Printer toner and A4 sheets procurement"
+* "Electricity board commercial power bill"
+* "Uber business travel reimbursement"
+* "Raw material steel inventory purchase order"
+
+The model should learn semantic patterns rather than memorizing keywords.
+
+==================================================
+SAMPLE PREDICTIONS FILE
+=======================
+
+Create:
+
+```txt id="m9icx1"
+data/sample_predictions.json
+```
+
+Example format:
+
+```json id="c1cwqs"
+[
+  {
+    "text": "AWS cloud hosting charges",
+    "expected_category": "Cloud/Software"
+  },
+  {
+    "text": "FedEx shipment payment",
+    "expected_category": "Logistics"
+  }
+]
+```
+
+==================================================
+TEXT PREPROCESSING
+==================
+
+Create preprocessing utility in:
+
+```txt id="5d0f3u"
+app/utils/preprocess.py
+```
+
+Preprocessing should:
+
+* convert text to lowercase
+* remove special characters
+* remove extra spaces
+
+Keep preprocessing intentionally simple and interview-appropriate.
+
+==================================================
+MODEL TRAINING PIPELINE
+=======================
+
+Create a COMPLETE training script:
+
+```txt id="k3jzj3"
+app/model/train.py
+```
+
+The script must:
+
+1. Load dataset
+2. Apply preprocessing
+3. Print category distribution
+4. Split train/test data
+5. Create TF-IDF vectorizer
+6. Train Logistic Regression classifier
+7. Evaluate model
+8. Print:
+
+   * accuracy
+   * classification report
+9. Save trained artifacts:
+
+   * model.pkl
+   * vectorizer.pkl
+
+Requirements:
+
+* use train_test_split
+* use random_state for reproducibility
+* clean logging/output
+* modular functions
+* proper error handling
+
+Example terminal output:
+
+```txt id="fjbg9q"
+Training model...
+Dataset loaded successfully.
+Category distribution:
+Logistics: 30
+Travel: 30
+...
+
+Model Accuracy: 92.4%
+
+Training completed successfully.
+Model saved to app/model/model.pkl
+Vectorizer saved to app/model/vectorizer.pkl
+```
+
+==================================================
+MODEL INFERENCE LAYER
+=====================
+
+Create:
+
+```txt id="vyz10q"
+app/model/predictor.py
+```
+
+Requirements:
+
+* load trained model and vectorizer
+* preprocess incoming text
+* predict category
+* calculate confidence score using:
+
+```python id="q2h31v"
+predict_proba()
+```
+
+* return confidence rounded to 2 decimals
+
+==================================================
+FASTAPI APPLICATION
+===================
+
+Create a professional FastAPI application.
+
+Main endpoint:
+
+```txt id="1q6vst"
+POST /predict
+```
+
+Request:
+
+```json id="jvzz9c"
+{
+  "text": "AWS monthly cloud hosting bill"
+}
+```
+
+Response:
+
+```json id="5iv0gs"
+{
+  "category": "Cloud/Software",
+  "confidence": 0.96
+}
+```
+
+==================================================
+API REQUIREMENTS
+================
+
+Use:
+
+* Pydantic schemas
+* type hints
+* request validation
+* proper status codes
+* exception handling
+* modular routing
+
+If empty input is sent:
+
+* return proper validation error
+
+==================================================
+HEALTH CHECK ENDPOINT
+=====================
+
+Create:
+
+```txt id="s7h4y6"
+GET /health
+```
+
+Response:
+
+```json id="0vrwq4"
+{
+  "status": "ok"
+}
+```
+
+==================================================
+SWAGGER DOCUMENTATION
+=====================
+
+Ensure FastAPI Swagger documentation works automatically at:
+
+```txt id="4j9nnn"
+/docs
+```
+
+Add:
+
+* endpoint descriptions
+* request examples
+* response examples
+
+==================================================
+UNIT TESTING
+============
+
+Create pytest-based tests.
+
+Include:
+
+* health endpoint test
+* prediction endpoint test
+* invalid request test
+
+Tests should be clean and executable.
+
+==================================================
+DOCKER SUPPORT
+==============
+
+Create a production-style Dockerfile.
+
+Requirements:
+
+* use slim Python image
+* install dependencies properly
+* expose correct port
+* run uvicorn correctly
+
+The project must run with:
+
+```bash id="yys7zb"
+docker build -t invoice-classifier .
+docker run -p 8000:8000 invoice-classifier
+```
+
+==================================================
+README REQUIREMENTS
+===================
+
+Generate a highly professional README.md.
+
+README must contain:
+
+# Sections
+
+* Project Overview
+* Features
+* Tech Stack
+* Project Structure
+* ML Approach
+* Dataset Information
+* Setup Instructions
+* Virtual Environment Setup
+* Dependency Installation
+* Training the Model
+* Running the API
+* API Examples
+* Swagger Documentation
+* Running Tests
+* Docker Usage
+* Example Responses
+* Future Improvements
+
+==================================================
+README COMMANDS
+===============
+
+Include working commands like:
+
+```bash id="8g6tlk"
+# create virtual environment
+python -m venv venv
+
+# activate environment
+source venv/bin/activate
+
+# install dependencies
+pip install -r requirements.txt
+
+# train model
+python app/model/train.py
+
+# run API
+uvicorn app.main:app --reload
+```
+
+==================================================
+CODE QUALITY EXPECTATIONS
+=========================
+
+The project should demonstrate:
+
+* clean architecture
+* reusable functions
+* readable code
+* professional naming conventions
+* modular design
+* maintainability
+* PEP8 compliance
+
+Avoid:
+
+* giant single-file implementation
+* messy imports
+* repeated logic
+* hardcoded values
+* unnecessary complexity
+
+==================================================
+BONUS ENHANCEMENTS
+==================
+
+Additionally include if reasonable:
+
+* logging
+* environment variable support
+* config settings
+* batch prediction endpoint
+* API versioning structure
+
+==================================================
+INTERVIEWER PERSPECTIVE
+=======================
+
+Build this project as if it will be reviewed by:
+
+* senior backend engineers
+* ML engineers
+* hiring managers
+
+The reviewer should immediately feel:
+
+* the candidate understands NLP fundamentals
+* the candidate understands ML lifecycle
+* the candidate knows backend API development
+* the candidate can structure production-style projects
+* the candidate understands deployment basics
+
+==================================================
+FINAL EXPECTATION
+=================
+
+Generate COMPLETE runnable code for all files.
+
+Do not generate pseudo-code.
+
+All imports, dependencies, modules, file contents, and configurations should be fully implemented and executable.

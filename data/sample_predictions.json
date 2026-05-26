@@ -1,0 +1,26 @@
+[
+  {
+    "text": "AWS cloud hosting charges",
+    "expected_category": "Cloud/Software"
+  },
+  {
+    "text": "FedEx shipment payment",
+    "expected_category": "Logistics"
+  },
+  {
+    "text": "Electricity bill for July",
+    "expected_category": "Utilities"
+  },
+  {
+    "text": "Uber trip from airport to hotel",
+    "expected_category": "Travel"
+  },
+  {
+    "text": "A4 paper and staplers purchase",
+    "expected_category": "Office Supplies"
+  },
+  {
+    "text": "Wholesale bulk components for factory",
+    "expected_category": "Inventory"
+  }
+]

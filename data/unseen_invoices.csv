@@ -1,0 +1,31 @@
+text,category
+"Payment for truck rental 2 days",Logistics
+"International shipping to Canada customs",Logistics
+"Port harbor fees container 40ft",Logistics
+"Delivery fee for local package",Logistics
+"Amazon delivery partner weekly payout",Logistics
+"A4 paper and blue pens",Office Supplies
+"Printer ink refill CMYK",Office Supplies
+"Whiteboard erasers and markers pack",Office Supplies
+"Staples receipt for office desk",Office Supplies
+"Ergonomic chair purchase",Office Supplies
+"Azure VMs usage for June",Cloud/Software
+"Github copilot yearly",Cloud/Software
+"Zoom pro accounts 10 seats",Cloud/Software
+"Slack enterprise billing",Cloud/Software
+"Vercel hosting overage bill",Cloud/Software
+"Monthly water and sewage bill",Utilities
+"Electricity bill for building A",Utilities
+"Internet fiber connection payment",Utilities
+"Gas heating bill winter",Utilities
+"Trash collection service",Utilities
+"Flight to London for conference",Travel
+"Hotel booking 3 nights Hilton",Travel
+"Uber ride to the airport",Travel
+"Train ticket to HQ",Travel
+"Company car gas refill",Travel
+"1000x microchips batch",Inventory
+"Raw steel beams 50 tons",Inventory
+"Cardboard packaging materials",Inventory
+"Lubricant oil for factory machines",Inventory
+"Plastic pellets supply",Inventory
