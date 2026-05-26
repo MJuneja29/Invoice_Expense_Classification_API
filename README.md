@@ -42,7 +42,6 @@ invoice-expense-classification-api/
 │   ├── api/
 │   │   └── routes.py           # API endpoint definitions
 │   ├── model/
-│   │   ├── train.py            # Model training pipeline
 │   │   ├── predictor.py        # Inference layer for predictions
 │   │   ├── model.pkl           # Trained Logistic Regression model (Generated)
 │   │   └── vectorizer.pkl      # Trained TF-IDF vectorizer (Generated)
@@ -64,7 +63,10 @@ invoice-expense-classification-api/
 ├── Dockerfile                  # Docker build instructions
 ├── README.md                   # Project documentation
 ├── .gitignore                  # Git ignore file
-├── generate_data.py            # Script to generate synthetic data
+├── scripts/
+│   ├── generate_data.py        # Script to generate synthetic data
+│   ├── train.py                # Script to train the model
+│   └── evaluate.py             # Script to evaluate against unseen data
 └── run.py                      # Development server runner
 ```
 
@@ -91,10 +93,10 @@ It avoids repetitive wording and captures natural business language, vendor name
 
 ### Unseen Data Generalization
 
-To prove the model's robustness and generalization capabilities beyond the generated synthetic dataset, an out-of-distribution evaluation script (`app/model/evaluate.py`) is included. It tests the trained model against a completely unseen, hand-curated dataset (`data/unseen_invoices.csv`). This rigorous evaluation demonstrates that the model successfully learns semantic boundaries rather than overfitting to exact strings. You can run it via:
+To prove the model's robustness and generalization capabilities beyond the generated synthetic dataset, an out-of-distribution evaluation script (`scripts/evaluate.py`) is included. It tests the trained model against a completely unseen, hand-curated dataset (`data/unseen_invoices.csv`). This rigorous evaluation demonstrates that the model successfully learns semantic boundaries rather than overfitting to exact strings. You can run it via:
 
 ```bash
-python app/model/evaluate.py
+python scripts/evaluate.py
 ```
 
 ---
@@ -129,7 +131,7 @@ pip install -r requirements.txt
 If `data/invoices.csv` does not exist, you can generate it using:
 
 ```bash
-python generate_data.py
+python scripts/generate_data.py
 ```
 
 ### 4. Training the Model
@@ -137,7 +139,7 @@ python generate_data.py
 Before running the API, you must train the model to generate the `.pkl` artifact files.
 
 ```bash
-python app/model/train.py
+python scripts/train.py
 ```
 
 *Example Output:*

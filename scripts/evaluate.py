@@ -4,11 +4,11 @@ import joblib
 from sklearn.metrics import accuracy_score, classification_report
 import sys
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from app.utils.preprocess import clean_text
 
 def evaluate_unseen():
-    base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     data_path = os.path.join(base_dir, 'data', 'unseen_invoices.csv')
     model_path = os.path.join(base_dir, 'app', 'model', 'model.pkl')
     vectorizer_path = os.path.join(base_dir, 'app', 'model', 'vectorizer.pkl')

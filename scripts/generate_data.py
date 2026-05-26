@@ -77,9 +77,12 @@ for category, data in [("Logistics", logistics_data), ("Office Supplies", office
     for desc in data:
         all_data.append([desc, category])
 
-os.makedirs('d:/Dev/GitHub_Projects/Invoice_Expense_Classification_API/data', exist_ok=True)
+base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+data_dir = os.path.join(base_dir, 'data')
+os.makedirs(data_dir, exist_ok=True)
 
-with open('d:/Dev/GitHub_Projects/Invoice_Expense_Classification_API/data/invoices.csv', 'w', newline='', encoding='utf-8') as f:
+data_file = os.path.join(data_dir, 'invoices.csv')
+with open(data_file, 'w', newline='', encoding='utf-8') as f:
     writer = csv.writer(f)
     writer.writerow(['text', 'category'])
     random.shuffle(all_data)

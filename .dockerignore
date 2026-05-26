@@ -9,6 +9,6 @@ __pycache__/
 .pytest_cache/
 tests/
 data/
-generate_data.py
+scripts/
 README.md
 Dockerfile
